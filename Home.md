@@ -19,7 +19,7 @@ English | <a href="https://github.com/alibaba/derrick/wiki/%E9%A6%96%E9%A1%B5">�
 ## Introduction 
 <img src="https://camo.githubusercontent.com/65fc968a7b01226f83de114934c59a71f1bb33b9/687474703a2f2f636f6e7461696e65722d736572766963652e6f73732d636e2d6265696a696e672e616c6979756e63732e636f6d2f6465727269636b2e706e67"  width=100%/>         
 
-Derrick 是一个可以帮助开发者快速完成应用容器化的工具。Derrick主要关注的是希望容器化的开发者如何在本地进行开发的问题。Derrick可以通过探测自动生成Dockerfile、.dockerignore、docker-compose.yml、Jenkinsfile等文件。开发者可以通过使用Derrick加速本地应用容器化迁移的过程。
+Derrick is an automation tool to help you dockerize App in seconds. Derrick focus on the developer's workflow in local developement.Derrick will generate Dockerfile,docker-compose.yml,.dockerignore,Jenkinsfile and so on.You can simply use Derrick to accelerate application migration smoothly.
 
 ## Get Started
 ### Installation
@@ -29,16 +29,16 @@ pip install alibaba-derrick
 ```
 ### Use Derrick
 ```
-# 下载NodeJs demo项目   
+# Download NodeJs demo repo   
 git clone git@github.com:ringtail/derrick-nodejs-demo.git 
 
-# 进入项目目录  
+# Enter project folder  
 cd derrick-nodejs-demo 
 
-# 运行Derrick   
+# Run Derrick   
 derrick init 
 
-# 执行镜像构建   
+# Docker Image Build 
 derrick build 
 ```
 首次执行`derrick init`的结果如下     
