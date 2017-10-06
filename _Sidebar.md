@@ -1,6 +1,6 @@
 * Get Started 
   * Installation
-  * Dockerize an application in seconds
+  * Dockerize an app in seconds
 * Contributing
   * Dive into Derrick 
   * Core concepts in Derrick 
