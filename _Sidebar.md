@@ -1,3 +1,3 @@
-* 快速开始 
-* 成为Derrick的贡献者
-* 常见问题
+* Get Started 
+* Contributing
+* Frequently Asked Questions 
