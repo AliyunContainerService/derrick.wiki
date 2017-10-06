@@ -400,4 +400,4 @@ More than one rigging can handle the application.
 
 
 ## Frequently Asked Questions
-待补充
+on going
