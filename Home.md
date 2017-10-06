@@ -1,24 +1,20 @@
 English | <a href="https://github.com/alibaba/derrick/wiki/%E9%A6%96%E9%A1%B5">中文</a>
-* <a href="https://github.com/alibaba/derrick/wiki#Introduction">Introduction</a>
-* <a href="https://github.com/alibaba/derrick/wiki#Get Started">Get Started</a>
-  * <a href="https://github.com/alibaba/derrick/wiki#Installation">Installation</a>
-  * <a href="https://github.com/alibaba/derrick/wiki#Use Derrick">Use Derrick</a> 
-* <a href="https://github.com/alibaba/derrick/wiki#Advanced Usage">Advanced Usage</a>
-  * <a href="https://github.com/alibaba/derrick/wiki#Use custom Rigging">Use custom Rigging</a> 
-* <a href="https://github.com/alibaba/derrick/wiki#Contributing">Contributing</a>
-  * <a href="https://github.com/alibaba/derrick/wiki#Dive into Derrick">Dive into Derrick</a> 
-  * <a href="https://github.com/alibaba/derrick/wiki#Core concepts in Derrick">Core concepts in Derrick</a>
-  	* <a href="https://github.com/alibaba/derrick/wiki#Rigging">Rigging</a>
-  	* <a href="https://github.com/alibaba/derrick/wiki#Command">Command</a> 
-  	* <a href="https://github.com/alibaba/derrick/wiki#Detector">Detector</a> 
-  * <a href="https://github.com/alibaba/derrick/wiki#Custom Rigging">Custom Rigging</a>
-    * <a href="https://github.com/alibaba/derrick/wiki#Standard Rigging structure">Standard Rigging structure</a>
-    * <a href="https://github.com/alibaba/derrick/wiki#Develop a custom Rigging">Develop a custom Rigging</a>
-* <a href="https://github.com/alibaba/derrick/wiki#Frequently Asked Questions">Frequently Asked Questions</a>
-
-
-    
-
+* <a href="https://github.com/alibaba/derrick/wiki#introduction">Introduction</a>
+* <a href="https://github.com/alibaba/derrick/wiki#get-started">Get Started</a>
+  * <a href="https://github.com/alibaba/derrick/wiki#installation">Installation</a>
+  * <a href="https://github.com/alibaba/derrick/wiki#use-derrick">Use Derrick</a> 
+* <a href="https://github.com/alibaba/derrick/wiki#advanced-usage">Advanced Usage</a>
+  * <a href="https://github.com/alibaba/derrick/wiki#use-custom-rigging">Use custom Rigging</a> 
+* <a href="https://github.com/alibaba/derrick/wiki#contributing">Contributing</a>
+  * <a href="https://github.com/alibaba/derrick/wiki#dive-into-derrick">Dive into Derrick</a> 
+  * <a href="https://github.com/alibaba/derrick/wiki#core-concepts-in-derrick">Core concepts in Derrick</a>
+  	* <a href="https://github.com/alibaba/derrick/wiki#rigging">Rigging</a>
+  	* <a href="https://github.com/alibaba/derrick/wiki#command">Command</a> 
+  	* <a href="https://github.com/alibaba/derrick/wiki#detector">Detector</a> 
+  * <a href="https://github.com/alibaba/derrick/wiki#custom-rigging">Custom Rigging</a>
+    * <a href="https://github.com/alibaba/derrick/wiki#standard-rigging structure">Standard Rigging structure</a>
+    * <a href="https://github.com/alibaba/derrick/wiki#develop-a-custom-rigging">Develop a custom Rigging</a>
+* <a href="https://github.com/alibaba/derrick/wiki#frequently-asked-questions">Frequently Asked Questions</a>
 
 ## Introduction 
 <img src="https://camo.githubusercontent.com/65fc968a7b01226f83de114934c59a71f1bb33b9/687474703a2f2f636f6e7461696e65722d736572766963652e6f73732d636e2d6265696a696e672e616c6979756e63732e636f6d2f6465727269636b2e706e67"  width=100%/>         
