@@ -1,5 +1,5 @@
 English | <a href="https://github.com/alibaba/derrick/wiki/%E9%A6%96%E9%A1%B5">中文</a>
-
+* <a href="https://github.com/alibaba/derrick/wiki/Home#Introduction">Introduction</a>
 * <a href="https://github.com/alibaba/derrick/wiki/Home#Get Started">Get Started</a>
   * <a href="https://github.com/alibaba/derrick/wiki/Home#Installation">Installation</a>
   * <a href="https://github.com/alibaba/derrick/wiki/Home#Use Derrick">Use Derrick</a> 
