@@ -1,1 +1,1 @@
-English | <a href="">中文</a>
+English | <a href="https://github.com/alibaba/derrick/wiki/%E9%A6%96%E9%A1%B5">中文</a>
