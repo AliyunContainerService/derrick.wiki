@@ -1,1 +1,1 @@
-Welcome to the derrick wiki!
+English | <a href="">中文</a>
