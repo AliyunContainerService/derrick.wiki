@@ -41,7 +41,7 @@ derrick init
 # Docker Image Build 
 derrick build 
 ```
-首次执行`derrick init`的结果如下     
+The results of the first execution of `derrick init` are as follows    
 
 ```
 	
