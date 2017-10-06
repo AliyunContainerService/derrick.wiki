@@ -1,1 +1,1 @@
-<span>Have fun with Derrick</span>
+<center>Have fun with Derrick</center>
