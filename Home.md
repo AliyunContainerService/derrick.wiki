@@ -65,7 +65,7 @@ The results of the first execution of `derrick init` are as follows
     Derrick detect your platform is NodeJs and compile successfully.
 
 ```
-此时在项目的根目录下已经生成了Dockerfile、docker-compose.yml等文件了，此时执行`derrick build`的结果如下。       
+In the root directory of the project, Dockerfile, docker-compose.yml and other files have been generated.Then the results of the execution of `derrick build` are as follows.   
 ```
 	
 	Sending build context to Docker daemon  32.77kB
@@ -97,19 +97,14 @@ The results of the first execution of `derrick init` are as follows
 	Build nodejs-demo:latest successfully.
 	You can execute `docker run [options]` to run this image.
 ```
-在命令输出的结尾会告知你构建的镜像名称与版本，此时可以开始进行本地的验证以及后续流程的集成。    
+At the end of the command output, you will be informed of the name and tag of the image you built, and then you can begin local validation and integration of subsequent processes.
 
 ### Advanced Usage 
 ##### Use custom Rigging  
 ```
 	pip install --target=~/.derrick/rigging rigging_package_name   
 	
-	# 也可以拷贝Rigging到~/.derrick/rigging目录   
-```
-开源前通过此流程下载并安装自定义Rigging。      
-
-```
-	git clone git@gitlab.alibaba-inc.com:zhongwei.lzw/nodejs_devops_rigging.git [your_derrick_home]/rigging/[rigging_name] 
+	# You can also copy custom Rigging to ~/.derrick/rigging  
 ```
    
 安装一个自定义的Rigging后，在运行Derrick init命令时会加载内置的Rigging与自定义的Rigging，如果有超过两个Rigging同时满足探测条件，那么Derrick会提供方向键的选择，选择后回车即可。   
