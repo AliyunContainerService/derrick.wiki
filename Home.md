@@ -102,12 +102,11 @@ At the end of the command output, you will be informed of the name and tag of th
 ### Advanced Usage 
 ##### Use custom Rigging  
 ```
-	pip install --target=~/.derrick/rigging rigging_package_name   
-	
-	# You can also copy custom Rigging to ~/.derrick/rigging  
+pip install --target=~/.derrick/rigging rigging_package_name   
+# You can also copy custom Rigging to ~/.derrick/rigging  
 ```
-   
-安装一个自定义的Rigging后，在运行Derrick init命令时会加载内置的Rigging与自定义的Rigging，如果有超过两个Rigging同时满足探测条件，那么Derrick会提供方向键的选择，选择后回车即可。   
+
+After installing a custom Rigging, Derrick will load custom Rigging and built-in Rigging, if there are more than two Rigging at the same time to meet the detection conditions, then Derrick will prompt a list to choose which one would you like to use to dockerize your application.
 
 ```
 (venv)➜  nodejs-demo git:(master) derrick init
