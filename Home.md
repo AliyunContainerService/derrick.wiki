@@ -149,7 +149,7 @@ The Command is the meaning as it's name in Derrick.There are two built-in comman
 
 #### Detector
   
-Detector是探测器的意思，Rigging中有很大一部分功能是需要探测源代码的结构、配置等等信息。为了能够让探测的流程可以复用，并且使用更加简单，我们提出了Detector的概念，开发者可以使用已定义的Detector或者自定义Detector快速的开发自己的Rigging。
+Detector is the meaning of it's name, Rigging has a large part of the function is to detect the source code structure, configuration, and so on. In order to make the detection process can be reused and easy, we put forward the concept of Detector, developers can use the defined Detector or custom Detector to develop their custom Rigging much more simply.
 
 ### Custom Rigging
 在开发Rigging之前，我们来看下Derrick init命令是如何使用Rigging来完成相关信息生成的。Rigging分为两种，一种是内置的Rigging，一种是用户自定义的Rigging。Derrick支持开发者以插件的方式运行Rigging，在Derrick中Rigging的加载是通过RiggingManager进行管理的，RiggingManager会管理所有的Rigging的加载、运行的生命周期。Derrick init命令执行的时候会通过RiggingManager获取所有系统中注册的Rigging，并依次调用Rigging的detect方法来判断当前的Rigging是否可以处理当前的语言或者平台，如果能处理那么就会进行标记，当所有的Rigging遍历完成后，如果有标记的Rigging数目大于一个，那么开发者可以选择调用哪个Rigging进行后续的compile。如果只有一个Rigging，那么会直接调用当前Rigging的compile。如果没有Rigging进行标注，那么会提示无法处理当前语言和平台。
