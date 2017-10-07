@@ -152,9 +152,13 @@ The Command is the meaning as it's name in Derrick.There are two built-in comman
 Detector is the meaning of it's name, Rigging has a large part of the function is to detect the source code structure, configuration, and so on. In order to make the detection process can be reused and easy, we put forward the concept of Detector, developers can use the defined Detector or custom Detector to develop their custom Rigging much more simply.
 
 ### Custom Rigging
-在开发Rigging之前，我们来看下Derrick init命令是如何使用Rigging来完成相关信息生成的。Rigging分为两种，一种是内置的Rigging，一种是用户自定义的Rigging。Derrick支持开发者以插件的方式运行Rigging，在Derrick中Rigging的加载是通过RiggingManager进行管理的，RiggingManager会管理所有的Rigging的加载、运行的生命周期。Derrick init命令执行的时候会通过RiggingManager获取所有系统中注册的Rigging，并依次调用Rigging的detect方法来判断当前的Rigging是否可以处理当前的语言或者平台，如果能处理那么就会进行标记，当所有的Rigging遍历完成后，如果有标记的Rigging数目大于一个，那么开发者可以选择调用哪个Rigging进行后续的compile。如果只有一个Rigging，那么会直接调用当前Rigging的compile。如果没有Rigging进行标注，那么会提示无法处理当前语言和平台。
+Before developing a custom Rigging, let's look at how the Derrick init command uses the specific Rigging to generate the relevant information. Rigging is divided into two categories, one is built-in Rigging, and the other is custom Rigging. 
+Derrick allows developers to define custom Rigging and install custom Rigging like a plugin. Derrick loads Rigging is conducted through RiggingManager. RiggingManager handles loading, operation and management of all Rigging life cycle. 
+
+Derrick init command will get all the registration Rigging in RiggingManager at execution time and calls the Rigging detect method to determine whether the Rigging can handle the current language or platform in turn. if the Rigging can handle ,it will be marked. when the Rigging traversal is completed, if the number of Rigging marked are more than one. Then developers can choose which Rigging to be called for subsequent flow. If there is only one Rigging, then the compile method of current Rigging will be called directly. If no Rigging is marked, then the current language and platform cannot be processed.
+ 
 #### Standard Rigging structure
-Rigging也是一个标准的Python module，是可以通过pip进行安装的，因此一个Rigging的标准结构如下：
+Rigging is also a standard Python module that can be installed through pip, so the standard structure of a Rigging is as follows:
 
 ```
 	└── nodejs_rigging
@@ -165,7 +169,7 @@ Rigging也是一个标准的Python module，是可以通过pip进行安装的，
         	└── .dockerignore
 ```
 
-在nodejs_rigging.py中的内容如下    
+The contents in nodejs_rigging.py are as follows    
 
 ```
 #! /usr/bin/env python
@@ -201,15 +205,15 @@ class NodejsRigging(Rigging):
         return dr.generate_report()
 
 ```
-首先Rigging必须继承自derrick.core.rigging.Rigging或者它的子类，每个Rigging需要实现两个方法，一个是detect方法，一个是compile方法。
+First of all, Rigging must inherit from derrick.core.rigging.Rigging or its subclasses, each Rigging needs to implement two methods, one is the detect method, and the other is the compile method.
 
-detect方法返回的结果为handled(bool),platform(string)，handled表示当前的Rigging是否能够处理探测的语言或者框架，platform表示探测出来的内容，这个信息会在又多个探测器选择的时候或者探测完成显示的时候显示出来。     
-
-
+The results returned by the detect method is handled (bool) and platform (string), The handled's value means that the current Rigging is able to detect the language or framework. The platform's value means the content detected by Rigging. And the content will be chosen and showed after the command finished.
+    
 compile方法核心的目标是进行探测并生成相应的文件，换言之，compile的核心目标就是在探测出系统的结果后，进行相应的模板组装的动作，而在Derrick中，只需要生成一个模板文件与替换变量的Python dict即可，最终渲染的动作会由Derrick来完成，在Derrick中默认支持的模板是Python的jinja2模板，如果是非jinja2的文件，Derrick只会进行默认的拷贝，并不会进行变量的渲染，下面来看一个NodeJs的Dockerfile的渲染的例子。
 
+The compile method's core goal is to detect and generate the corresponding config files. in other words, the core goal of the compile is to detect the result of system, the corresponding template assembly action. while in Derrick,A Rigging only need to generate a template file and a variables Python dict.Then the final rendering action will be completed by Derrick.the default template engine in Derrick is jinja2, if there is a non jinja2 file, Derrick will just copy it without  variable rendering.Here is an example of a NodeJs application's Dockerfile rendered.
 ```
-Dockerfile.j2模板中的中的内容    
+Dockerfile.j2 content    
 
 # stage1
 FROM {{ version }} AS base
