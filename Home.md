@@ -209,8 +209,6 @@ First of all, Rigging must inherit from derrick.core.rigging.Rigging or its subc
 
 The results returned by the detect method is handled (bool) and platform (string), The handled's value means that the current Rigging is able to detect the language or framework. The platform's value means the content detected by Rigging. And the content will be chosen and showed after the command finished.
     
-compile方法核心的目标是进行探测并生成相应的文件，换言之，compile的核心目标就是在探测出系统的结果后，进行相应的模板组装的动作，而在Derrick中，只需要生成一个模板文件与替换变量的Python dict即可，最终渲染的动作会由Derrick来完成，在Derrick中默认支持的模板是Python的jinja2模板，如果是非jinja2的文件，Derrick只会进行默认的拷贝，并不会进行变量的渲染，下面来看一个NodeJs的Dockerfile的渲染的例子。
-
 The compile method's core goal is to detect and generate the corresponding config files. in other words, the core goal of the compile is to detect the result of system, the corresponding template assembly action. while in Derrick,A Rigging only need to generate a template file and a variables Python dict.Then the final rendering action will be completed by Derrick.the default template engine in Derrick is jinja2, if there is a non jinja2 file, Derrick will just copy it without  variable rendering.Here is an example of a NodeJs application's Dockerfile rendered.
 ```
 Dockerfile.j2 content    
@@ -237,8 +235,10 @@ CMD ["npm","start"]
 ```
 例如在本例中compile的目标就是如何生成Dockerfile.j2中所需的version变量。Derrick为了简化开发者开发，compile只需要返回模板节点的配置信息即可，Derrick会完成模板剩余的渲染动作。例如本例中compile最终只需要返回一个python的dict即可。
 
+
+For example, in this case, the goal of compile function is to generate a version variable required in Dockerfile.j2.In order to simplify developer development in Derrick, compile function only needs to return the configuration information of the template, and Derrick will do the remaining rendering of the template. For example, in this case, compile function eventually only needs to return a Python dict.
+
 ```
-例如：
 {
 	"Dockerfile.j2":{
 		"version":"node:6"
@@ -246,12 +246,12 @@ CMD ["npm","start"]
 }
 ```
 那么在上面代码中的DetectorReport的作用是什么呢，为什么不使用简单的dict的操作，而是额外定义了DetectorReport来进行dict的生成。DetectorReport的目的是简化大家的开发，在本例中我们需要的变量只有version，因此整体的代码可以写的非常简单，但是在实际的Rigging编写中我们会探测非常多的信息，需要依赖很多detector才能完成，那么如何组织这样的dict生成就变得比较复杂了。此外如果基于已有的Rigging进行开发新的Rigging如何复用上层的探测结果也会成为一个难以解决的问题。那么DetectorReport是如何解决的呢，DetectorReport实际上是一个dict的解析与反解析的树结构定义。
-
-		dr = DetectorReport()    //构建了一个特定的数据report
-        docker_node = dr.create_node("Dockerfile.j2") //创建了一个Dockerfile.j2节点
-        docker_node.register_detector(NodeVersionDetector()) //将探测的结果扩展到这个节点上
-        return dr.generate_report()  //遍历DetectorReport树并生成dict    
-
+```
+dr = DetectorReport()    //构建了一个特定的数据report
+docker_node = dr.create_node("Dockerfile.j2") //创建了一个Dockerfile.j2节点
+docker_node.register_detector(NodeVersionDetector()) //将探测的结果扩展到这个节点上
+return dr.generate_report()  //遍历DetectorReport树并生成dict    
+```
 最后我们再看下NodeVersionDetector是如何实现探测的     
 
 ```
