@@ -233,9 +233,6 @@ COPY --from=base /app/prod_node_modules /app/node_modules
 COPY . /app
 CMD ["npm","start"]
 ```
-例如在本例中compile的目标就是如何生成Dockerfile.j2中所需的version变量。Derrick为了简化开发者开发，compile只需要返回模板节点的配置信息即可，Derrick会完成模板剩余的渲染动作。例如本例中compile最终只需要返回一个python的dict即可。
-
-
 For example, in this case, the goal of compile function is to generate a version variable required in Dockerfile.j2.In order to simplify developer development in Derrick, compile function only needs to return the configuration information of the template, and Derrick will do the remaining rendering of the template. For example, in this case, compile function eventually only needs to return a Python dict.
 
 ```
