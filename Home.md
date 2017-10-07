@@ -133,15 +133,15 @@ So how does Derrick draw lessons from the buildpack mechanism? The goal of Cloud
  script in buildpack but release script is no more needed. Therefore, Derrick will first detect whether the current language or framework can be processed by detect script. If it can be processed, then compile script will be called and Dockerfile will be generated.
 
 #### Core concepts in Derrick 
-Derrick中有几个核心的名词概念，了解了他们的具体的含义有助于大家进一步理解Derrick的实现原理。     
+There are some core concepts in Derrick and learn about their specific meanings will helps us to further understand the principles of Derrick implementation.
 
 #### Rigging
 
 <img src="http://container-service.oss-cn-beijing.aliyuncs.com/java.png" width=200px/>
 <img src="http://container-service.oss-cn-beijing.aliyuncs.com/nodejs.png" width=200px/>
 <hr/>
-Derrick的本意是起重机的意思，在码头上Derrick是用来吊Container（集装箱）的。而绑定Container（集装箱）的Rigging（绳索）。吊起不同的Container需要使用不同的Rigging。Derrick探测、编译不同的语言与框架也就需要不同的Rigging。因此，在Derrick中转换不同语言或者平台的角色就是Rigging。比如NodeJs的平台，就有对应的NodejsRigging,Maven的项目就会有MavenRigging。Rigging是buildpack在Derrick中的一种实现。
 
+Derrick means "A kind of huge lifting machine in dock", Derrick is used to lift containers on the dock. And the rope binding container is Rigging. Lifting different container requires different Rigging. Similarly Derrick detect, compile different languages and frameworks requires different Rigging. Therefore, the role of converting different languages or platforms in Derrick is Rigging. For example,there is a NodejsRigging for NodeJs platform, MavenRigging for Maven platform. Rigging is an implementation of buildpack in Derrick.
 #### Command
 
 Command 顾名思义是命令的意思，在Derrick中内置了init、build两条命令，init命令会执行整个Rigging的流程，build命令会根据生成的Dockerfile完成docker image的构建。    
