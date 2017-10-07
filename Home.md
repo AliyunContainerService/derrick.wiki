@@ -119,11 +119,19 @@ More than one rigging can handle the application.
 
 ## Contributing 
 ### Dive into Derrick
-了解`Derrick`是如何将代码转换成Dockerfile会帮助你更好的hack `Derrick`。`Derrick`的实现原理主要来自CloudFoundry中buildpack，如果想进一步了解buildpack原理的开发者可以查看<a href="https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html" target="_blank">这篇文章</a>。在此，我们简单的介绍下buildpack的核心概念。一个服务能够运行起来到底需要哪些必要的因素，抽象后大体可以分为三类：代码，应用配置，应用依赖（基础环境、运行依赖）。buildpack要解决的问题就是如何将代码通过一些流程转变为一个运行的应用的过程。在CloudFoundry中buildpack是一系列脚本的集合，通常一个buildpack会包含三个脚本，detect,compile,release.当代码提交给CloudFoundry后，会依次执行三个脚本，然后尝试通过脚本执行将代码转变为一个运行的服务。detect脚本的主要作用是探测当前的buildpack是否能够处理你的代码，如果能够处理就会运行compile来进行代码特征的探测，通常探测的方式包含包管理配置探测、自定义配置探测等等。例如一个nodejs的应用，在compile的时候会探测package.json中的一些配置，来判断当前nodejs的语言版本，启动的命令，是否依赖系统的包等等。当compile脚本执行完成后，会调用release脚本，这个脚本的主要作用是描述如何启动当前的应用，类似启动脚本。通过这三个命令CloudFoundry会尝试将代码转换为运行的服务。    
+Learn about how `Derrick` converts code into Dockerfile and other files will help you better hack `Derrick`. The realization of the principle of `Derrick` is mainly from CloudFoundry buildpack, if you want to further understand the principle of buildpack,developers can view the <a href= "https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html" target= "_blank" > this article </a>.Here, we will briefly introduce the core concepts of buildpack. We can divide every running application into three abstracted necessary factors: code ,application configuration,application dependency (basic environment, operation dependency).The problem that buildpack has to solve is how to change code through some processes into a running application. CloudFoundry buildpack is a collection of scripts, usually a buildpack will contain three scripts, detect, compile and release. when the code is submitted to the CloudFoundry, three scripts will be executed in turn, and then try to ship code into a running service.
 
-通过上面的介绍大家不难发现buildpack是有一些局限的，因为很多特性信息包括配置都无法通过探测的方式得到。诚然，buildpack只能解决通用场景的80%左右的问题，因此CloudFoundry作为一个PaaS平台会预定义一些项目的template，只有满足的template的项目才能够正常的buildpack，而且CloudFoundry支持自定义builpack，通过这种方式让开发者能够解决自己特征性的需求。     
+The main purpose of detect script is to detect the current buildpack will be able to handle your code, if the detection is successful and compile script will be executed to convert the detection to dockerfile or someting else. Common detection method includes configuration detection, custom configuration detection etc..
 
-那么Derrick是如何借鉴buildpack的机制呢？CloudFoundry的目标是生成运行的服务，而Derrick的目标是生成一个可运行的镜像的Dockerfile，因此Derrick中需要的是buildpack机制中的detect与compile，而release对应的运行能力其实并不是Derrick所需要的。因此Derrick会先通过detect的方式探测是否可以处理当前的语言或者框架，如果可以处理，那么会调用compile，进行Dockerfile的生成。
+For example, a NodeJs application detections will contains package.json detection,language version detection, start command detection and system dependencies detection and so on. 
+
+When the compile script has been executed, the release script will be invoked, and the purpose of the script is to describe how to start the current application, similar to the startup script. Through these three commands, CloudFoundry attempts to convert code into running service.
+
+Through the introduction above, it is not difficult to find that buildpack has some limitations, because many characteristic information including configuration,system dependencies and so on can not be obtained by means of detection. Indeed, buildpack can only solve 80% of the scenarios, so CloudFoundry as a PaaS platform will predefine some project templates to guarantee the Success rate. CloudFoundry also support custom builpack, allowing developers to solve their own characteristic demand through this way.
+
+So how does Derrick draw lessons from the buildpack mechanism? The goal of CloudFoundry is to generate a running service, and the goal of Derrick is to generate a dockerfile of running service, so what Derrick needs is detect and compile 
+ script in buildpack but release script is no more needed. Therefore, Derrick will first detect whether the current language or framework can be processed by detect script. If it can be processed, then compile script will be called and Dockerfile will be generated.
+
 #### Core concepts in Derrick 
 Derrick中有几个核心的名词概念，了解了他们的具体的含义有助于大家进一步理解Derrick的实现原理。     
 
