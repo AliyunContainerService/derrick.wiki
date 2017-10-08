@@ -19,11 +19,11 @@ English | <a href="https://github.com/alibaba/derrick/wiki/%E9%A6%96%E9%A1%B5">ä
 ## Introduction 
 <img src="https://camo.githubusercontent.com/65fc968a7b01226f83de114934c59a71f1bb33b9/687474703a2f2f636f6e7461696e65722d736572766963652e6f73732d636e2d6265696a696e672e616c6979756e63732e636f6d2f6465727269636b2e706e67"  width=100%/>         
 
-Derrick is an automation tool to help you dockerize App in seconds. Derrick focus on the developer's workflow in local developement.Derrick will generate Dockerfile,docker-compose.yml,.dockerignore,Jenkinsfile and so on.You can simply use Derrick to accelerate application migration smoothly.
+Derrick is a tool to help you dockerize App in seconds. Derrick focus on the developer's workflow in local development environment. Derrick will inspect your workspace and generate Dockerfile, docker-compose.yml, Jenkinsfile, etc. for you. You can simply use Derrick to stream line your DevOps process in container way smoothly.
 
 ## Get Started
 ### Installation
-Linux&Mac
+Linux & Mac
 ```
 pip install alibaba-derrick
 ```
@@ -65,7 +65,7 @@ The results of the first execution of `derrick init` are as follows
     Derrick detect your platform is NodeJs and compile successfully.
 
 ```
-In the root directory of the project, Dockerfile, docker-compose.yml and other files have been generated.Then the results of the execution of `derrick build` are as follows.   
+In the root directory of the project, Dockerfile, docker-compose.yml and other files have been generated. Then the results of the execution of `derrick build` are as follows.   
 ```
 	
 	Sending build context to Docker daemon  32.77kB
@@ -119,7 +119,7 @@ More than one rigging can handle the application.
 
 ## Contributing 
 ### Dive into Derrick
-Learn about how `Derrick` converts code into Dockerfile and other files will help you better hack `Derrick`. The realization of the principle of `Derrick` is mainly from CloudFoundry buildpack, if you want to further understand the principle of buildpack,developers can view <a href= "https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html" target= "_blank" > this article </a>.Here, we will briefly introduce the core concepts of buildpack. We can divide every running application into three abstracted necessary factors: code ,application configuration,application dependency (basic environment, operation dependency).The problem that buildpack has to solve is how to change code through some processes into a running application. CloudFoundry buildpack is a collection of scripts, usually a buildpack will contain three scripts, detect, compile and release. when the code is submitted to the CloudFoundry, three scripts will be executed in turn, and then try to ship code into a running service.
+Learn about how `Derrick` converts code into Dockerfile and other files will help you better hack `Derrick`. The realization of the principle of `Derrick` is mainly from CloudFoundry buildpack, if you want to further understand the principle of buildpack, developers can view <a href= "https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html" target= "_blank" > this article </a>.Here, we will briefly introduce the core concepts of buildpack. We can divide every running application into three abstracted necessary factors: code ,application configuration, application dependency (basic environment, operation dependency).The problem that buildpack has to solve is how to change code through some processes into a running application. CloudFoundry buildpack is a collection of scripts, usually a buildpack will contain three scripts, detect, compile and release. when the code is submitted to the CloudFoundry, three scripts will be executed in turn, and then try to ship code into a running service.
 
 The main purpose of detect script is to detect the current buildpack will be able to handle your code, if the detection is successful and compile script will be executed to convert the detection to dockerfile or someting else. Common detection method includes configuration detection, custom configuration detection etc..
 
@@ -127,7 +127,7 @@ For example, a NodeJs application detections will contains package.json detectio
 
 When the compile script has been executed, the release script will be invoked, and the purpose of the script is to describe how to start the current application, similar to the startup script. Through these three commands, CloudFoundry attempts to convert code into running service.
 
-Through the introduction above, it is not difficult to find that buildpack has some limitations, because many characteristic information including configuration,system dependencies and so on can not be obtained by means of detection. Indeed, buildpack can only solve 80% of the scenarios, so CloudFoundry as a PaaS platform will predefine some project templates to guarantee the Success rate. CloudFoundry also support custom builpack, allowing developers to solve their own characteristic demand through this way.
+Through the introduction above, it is not difficult to find that buildpack has some limitations, because many characteristic information including configuration, system dependencies and so on can not be obtained by means of detection. Indeed, buildpack can only solve 80% of the scenarios, so CloudFoundry as a PaaS platform will predefine some project templates to guarantee the Success rate. CloudFoundry also support custom buildpack, allowing developers to solve their own characteristic demand through this way.
 
 So how does Derrick draw lessons from the buildpack mechanism? The goal of CloudFoundry is to generate a running service, and the goal of Derrick is to generate a dockerfile of running service, so what Derrick needs is detect and compile 
  script in buildpack but release script is no more needed. Therefore, Derrick will first detect whether the current language or framework can be processed by detect script. If it can be processed, then compile script will be called and Dockerfile will be generated.
@@ -141,7 +141,7 @@ There are some core concepts in Derrick and learn about their specific meanings 
 <img src="http://container-service.oss-cn-beijing.aliyuncs.com/nodejs.png" width=200px/>
 <hr/>
 
-Derrick means "A kind of huge lifting machine in dock", Derrick is used to lift containers on the dock. And the rope binding container is Rigging. Lifting different container requires different Rigging. Similarly Derrick detect, compile different languages and frameworks requires different Rigging. Therefore, the role of converting different languages or platforms in Derrick is Rigging. For example,there is a NodejsRigging for NodeJs platform, MavenRigging for Maven platform. Rigging is an implementation of buildpack in Derrick.
+Derrick means "A kind of huge lifting machine in dock", Derrick is used to lift containers on the dock. And the rope binding container is Rigging. Lifting different container requires different Rigging. Similarly Derrick detect, compile different languages and frameworks requires different Rigging. Therefore, the role of converting different languages or platforms in Derrick is Rigging. For example, there is a NodeJs Rigging for NodeJs platform, MavenRigging for Maven platform. Rigging is an implementation of buildpack in Derrick.
 #### Command
 
 The Command is the meaning as it's name in Derrick.There are two built-in commands(init and build). The init command will execute the whole process of a Rigging, the build command will build the docker image according to the generated Dockerfile.  
