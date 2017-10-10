@@ -25,7 +25,7 @@ Derrick is a tool to help you dockerizing application in seconds. Derrick focus 
 ### Installation
 Linux & Mac
 ```
-pip install alibaba-derrick
+pip install python-derrick
 ```
 ### Use Derrick
 ```
