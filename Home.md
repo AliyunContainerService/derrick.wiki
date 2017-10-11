@@ -39,7 +39,7 @@ cd derrick-nodejs-demo
 derrick init 
 
 # Docker Image Build 
-derrick build 
+derrick up 
 ```
 The results of the first execution of `derrick init` are as follows    
 
@@ -67,37 +67,53 @@ The results of the first execution of `derrick init` are as follows
 ```
 In the root directory of the project, Dockerfile, docker-compose.yml and other files have been generated. Then the results of the execution of `derrick build` are as follows.   
 ```
-	
-	Sending build context to Docker daemon  32.77kB
-	Step 1/14 : FROM node:6 AS base
- 	---> cb4fff641acf
-	Step 2/14 : WORKDIR /app
- 	---> Using cache
- 	---> 02b898c5e4e2
-	Step 3/14 : COPY package.json .
- 	---> Using cache
- 	---> 908c48134d94
-	Step 4/14 : RUN npm set progress=false && npm config set depth 0
- 	---> Using cache
- 	---> 656bd3e3d0c6
-	Step 5/14 : RUN npm install --only=production
- 	---> Using cache
- 	---> 4499d1526017
-	Step 6/14 : RUN cp -R node_modules prod_node_modules
- 	---> Using cache
- 	---> b2062d2a27bf
-	Step 7/14 : RUN npm install
-	
-	... ... 
-	... ... 
-	
-	npm info ok
-	Successfully built 64ee04137bd5
-	Successfully tagged nodejs-demo:latest
-	Build nodejs-demo:latest successfully.
-	You can execute `docker run [options]` to run this image.
+Building web
+Step 1/14 : FROM registry.cn-beijing.aliyuncs.com/codepipeline/node:6 AS base
+ ---> c0cea7b613ca
+Step 2/14 : WORKDIR /app
+ ---> Using cache
+ ---> c8c07dfd8dc9
+Step 3/14 : COPY package.json .
+ ---> Using cache
+ ---> 055581ce2b5c
+Step 4/14 : RUN npm set progress=false && npm config set depth 0
+ ---> Using cache
+ ---> 623f6b32520b
+Step 5/14 : RUN npm install --only=production --registry=https://registry.npm.taobao.org
+ ---> Using cache
+ ---> f69ea9289d5c
+Step 6/14 : RUN cp -R node_modules prod_node_modules
+ ---> Using cache
+ ---> 53ac8e86e88b
+Step 7/14 : RUN npm install --registry=https://registry.npm.taobao.org
+ ---> Using cache
+ ---> d75ad55f841b
+Step 8/14 : FROM base As test
+ ---> d75ad55f841b
+Step 9/14 : COPY . /app
+ ---> Using cache
+ ---> 5eb0247a9f71
+Step 10/14 : RUN npm test
+ ---> Using cache
+ ---> 765536e52fc6
+Step 11/14 : FROM base AS release
+ ---> d75ad55f841b
+Step 12/14 : COPY --from=base /app/prod_node_modules /app/node_modules
+ ---> c1f1db7c2dc9
+Step 13/14 : COPY . /app
+ ---> 6c340f7d54ee
+Step 14/14 : CMD npm start
+ ---> Running in 3bec7ae892b4
+ ---> 9ab9c384c029
+Removing intermediate container 3bec7ae892b4
+Successfully built 9ab9c384c029
+Successfully tagged registry.cn-beijing.aliyuncs.com/ringtail/nodejs-demo:latest
+WARNING: Image for service web was built because it did not already exist. To rebuild this image you must use `docker-compose build` or `docker-compose up --build`.
+Creating nodejsdemo_web_1 ...
+Creating nodejsdemo_web_1 ... done
+Your application has been up to running! You can run `docker ps` to get exposed ports.
 ```
-At the end of the command output, you will be informed of the name and tag of the image you built, and then you can begin local validation and integration of subsequent processes.
+then you can begin local validation and integration of subsequent processes.
 
 ### Advanced Usage 
 ##### Use custom Rigging  
