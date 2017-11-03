@@ -177,12 +177,12 @@ Derrick init command will get all the registration Rigging in RiggingManager at 
 Rigging is also a standard Python module that can be installed through pip, so the standard structure of a Rigging is as follows:
 
 ```
-	└── nodejs_rigging
-    	├── __init__.py
-    	├── nodejs_rigging.py
-    	└── templates
-        	└── Dockerfile.j2
-        	└── .dockerignore
+└── nodejs_rigging
+    ├── __init__.py
+    ├── nodejs_rigging.py
+    └── templates
+        └── Dockerfile.j2
+        └── .dockerignore
 ```
 
 The contents in nodejs_rigging.py are as follows    
@@ -376,20 +376,20 @@ class DockerComposeDetector(Detector):
 NodejsDevOpsRigging is extended from NodejsRigging and reuse the `detect` function and override the `compile` function .
 
 
-```
-  	def compile(self, context):
+```   
+def compile(self, context):
   		
-        report = super(NodejsDevOpsRigging, self).compile(context)   
+report = super(NodejsDevOpsRigging, self).compile(context)   
         
-        dr = DetectorReport()
+dr = DetectorReport()
         
-        dr.parse_report(report)
+dr.parse_report(report)
         
-        dockerfile_node = dr.create_node("docker-compose.yml.j2")
+dockerfile_node = dr.create_node("docker-compose.yml.j2")
        
-        dockerfile_node.register_detector(DockerComposeDetector(), context)
+dockerfile_node.register_detector(DockerComposeDetector(), context)
        
-        return dr.generate_report()
+return dr.generate_report()
 
 ```
 
@@ -410,6 +410,7 @@ class DockerComposeDetector(Detector):
                 'message': 'What\'s your application ports',
             }
         ]
+        # 通过交互式的方式可以获得探测的结果
         answers = prompt(questions)
         return answers
 ```
