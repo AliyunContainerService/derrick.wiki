@@ -258,14 +258,16 @@ For example, in this case, the goal of compile function is to generate a version
 	}
 }
 ```
-那么在上面代码中的DetectorReport的作用是什么呢，为什么不使用简单的dict的操作，而是额外定义了DetectorReport来进行dict的生成。DetectorReport的目的是简化大家的开发，在本例中我们需要的变量只有version，因此整体的代码可以写的非常简单，但是在实际的Rigging编写中我们会探测非常多的信息，需要依赖很多detector才能完成，那么如何组织这样的dict生成就变得比较复杂了。此外如果基于已有的Rigging进行开发新的Rigging如何复用上层的探测结果也会成为一个难以解决的问题。那么DetectorReport是如何解决的呢，DetectorReport实际上是一个dict的解析与反解析的树结构定义。
+So,What is the role of `DetectorReport` above. Why not just use simple Python dict object but rather define `DetectorReport` to generate Python dict? The purpose of `DetectorReport` is to simplify the development. Sometimes what we need is not only the image version. so we should have some simple methods to handle complex scenarios such as override the image version.In the actual scene we need to detect much more information relying on a lot of detectors. so how to organize the dict generation become more complicated. In addition, if you want to reuse some Rigging as your base Rigging to implement. We shoud also consider about how to resue the results detected by base Rigging. And `DetectorReport` is born for them. `DetectorReport` is actually a tree structure definition for parsing and anti parsing of dict.
+  
 ```
-dr = DetectorReport()    //构建了一个特定的数据report
-docker_node = dr.create_node("Dockerfile.j2") //创建了一个Dockerfile.j2节点
-docker_node.register_detector(NodeVersionDetector()) //将探测的结果扩展到这个节点上
-return dr.generate_report()  //遍历DetectorReport树并生成dict    
+dr = DetectorReport()    
+docker_node = dr.create_node("Dockerfile.j2") docker_node.register_detector(NodeVersionDetector()) 
+return dr.generate_report()    
 ```
-最后我们再看下NodeVersionDetector是如何实现探测的     
+
+Finally, let's look at how `NodeVersionDetector` detects the image version.
+     
 
 ```
 #! /usr/bin/env python
@@ -309,11 +311,14 @@ class NodeVersionDetector(Detector):
         return detect_version
 
 ```
-NodeVersionDetector 实现了Detector的execute方法，并返回一个dict。而这个dict最终会在DetectorReport遍历生成dict的时候自动扩展到相应的节点上。
+
+`NodeVersionDetector` implementation of the `execute` method of `Detector` and returns a dict. And this dict will eventually automatically extend to the corresponding node when the `DetectorReport` traversal generates dict.
+
 
 
 #### Develop a custom Rigging  
-例如我们要开发一个nodejs_devops_rigging,因为已经内置了NodejsRigging,我们可以扩展自已有的Rigging，同样可以直接扩展自derrick.core.rigging.Rigging，在本例中是扩展自NodejsRigging。
+
+For example,if we want to develop a nodejs_devops_rigging based on a built-in NodejsRigging, we can simply extend the existing Rigging and you can also extend derrick.core.rigging.Rigging directly. In this case nodejs_devops_rigging is extended from NodejsRigging.
 
 ```
 └── nodejs_devops_rigging
@@ -324,8 +329,7 @@ NodeVersionDetector 实现了Detector的execute方法，并返回一个dict。�
         ├── Jenkinsfile
         └── docker-compose.yml.j2
 ```
-根据上面介绍的部分创建目录结构，在nodejs_devops_rigging.py中内容如下        
-
+Create a directory structure from above and here is the following content in nodejs_devops_rigging.py.
 
 ```
 #! /usr/bin/env python
@@ -368,26 +372,28 @@ class DockerComposeDetector(Detector):
         return answers
 
 ```
-NodejsDevOpsRigging 继承自NodejsRigging 复用了NodejsRigging 的 detect方法。在覆写的compile方法中
+
+NodejsDevOpsRigging is extended from NodejsRigging and reuse the `detect` function and override the `compile` function .
+
 
 ```
   	def compile(self, context):
-  		# 调用父类的方法生成dict
+  		
         report = super(NodejsDevOpsRigging, self).compile(context)   
-        # 构建自己的report对象
+        
         dr = DetectorReport()
-        # 将父类生成的dict反解析成为DetectorReport树
+        
         dr.parse_report(report)
-        # 创建新的模板节点
+        
         dockerfile_node = dr.create_node("docker-compose.yml.j2")
-        # 为这个节点注册新的DockerComposeDetector
+       
         dockerfile_node.register_detector(DockerComposeDetector(), context)
-        # 重新生成dict
+       
         return dr.generate_report()
 
 ```
 
-在下面也定义了DockerComposeDetector      
+Here is the content of `DockerComposeDetector` below.  
 
 ```
 class DockerComposeDetector(Detector):
@@ -408,8 +414,8 @@ class DockerComposeDetector(Detector):
         answers = prompt(questions)
         return answers
 ```
-这样一个基于NodejsRigging二次开发的NodejsDevOpsRigging就开发完成了，下面我们进行验证，将这个目录拷贝到
-~/.derrick/rigging目录中。然后在需要探测的项目中执行 Derrick init   
+Such a NodejsRigging based on the built-in NodejsRigging is compeled.
+Then copy this folder to ~/.derrick/rigging. And run `Derrick init`   
 
 
 ```
@@ -420,7 +426,7 @@ More than one rigging can handle the application.
    	  [R] NodejsDevOpsRigging [P] NodeJs
 ```  
 
-通过方向键选择即可。
+select option by directional key and have fun.
 
 
 
