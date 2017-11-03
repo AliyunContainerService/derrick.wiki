@@ -410,7 +410,6 @@ class DockerComposeDetector(Detector):
                 'message': 'What\'s your application ports',
             }
         ]
-        # 通过交互式的方式可以获得探测的结果
         answers = prompt(questions)
         return answers
 ```
