@@ -6,6 +6,7 @@ English | <a href="https://github.com/alibaba/derrick/wiki/%E9%A6%96%E9%A1%B5">ä
 * <a href="https://github.com/alibaba/derrick/wiki#advanced-usage">Advanced Usage</a>
   * <a href="https://github.com/alibaba/derrick/wiki#use-custom-rigging">Use custom Rigging</a> 
 * <a href="https://github.com/alibaba/derrick/wiki#contributing">Contributing</a>
+  * <a href="https://github.com/alibaba/derrick/wiki#setup-development-env">Setup development environment</a>
   * <a href="https://github.com/alibaba/derrick/wiki#dive-into-derrick">Dive into Derrick</a> 
   * <a href="https://github.com/alibaba/derrick/wiki#core-concepts-in-derrick">Core concepts in Derrick</a>
   	* <a href="https://github.com/alibaba/derrick/wiki#rigging">Rigging</a>
@@ -134,6 +135,15 @@ More than one rigging can handle the application.
 ```
 
 ## Contributing 
+
+### Setup development environment
+
+Running follow command
+
+```
+python setup.py develop
+```
+
 ### Dive into Derrick
 Learn about how `Derrick` converts code into Dockerfile and other files will help you better hack `Derrick`. The realization of the principle of `Derrick` is mainly from CloudFoundry buildpack, if you want to further understand the principle of buildpack, developers can view <a href= "https://docs.cloudfoundry.org/buildpacks/understand-buildpacks.html" target= "_blank" > this article </a>.Here, we will briefly introduce the core concepts of buildpack. We can divide every running application into three abstracted necessary factors: code ,application configuration, application dependency (basic environment, operation dependency).The problem that buildpack has to solve is how to change code through some processes into a running application. CloudFoundry buildpack is a collection of scripts, usually a buildpack will contain three scripts, detect, compile and release. when the code is submitted to the CloudFoundry, three scripts will be executed in turn, and then try to ship code into a running service.
 
