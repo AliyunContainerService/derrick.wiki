@@ -5,6 +5,7 @@
 * <a href="https://github.com/alibaba/derrick/wiki#advanced-usage">Advanced Usage</a>
   * <a href="https://github.com/alibaba/derrick/wiki#use-custom-rigging">Use custom Rigging</a> 
 * <a href="https://github.com/alibaba/derrick/wiki#contributing">Contributing</a>
+  * <a href="https://github.com/alibaba/derrick/wiki#setup-development-environment">Setup development environment</a>
   * <a href="https://github.com/alibaba/derrick/wiki#dive-into-derrick">Dive into Derrick</a> 
   * <a href="https://github.com/alibaba/derrick/wiki#core-concepts-in-derrick">Core concepts in Derrick</a>
   	* <a href="https://github.com/alibaba/derrick/wiki#rigging">Rigging</a>
